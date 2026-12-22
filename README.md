@@ -1,16 +1,18 @@
-# Wavebreaker
-An endless WebGL 2 big-wave surfing game. Built from the original Breakwater HTML with no external libraries or asset downloads.
+# Wavebreaker — Ocean Light
+
+An endless big-wave surfing game for hardware-accelerated WebGL 2 browsers. The Ocean Light update replaces the original ocean with rounded wave backs, continuously curling sheets, irregular plunging lips, crossing secondary swells, textured foam, spray, photographic skies and environment reflections. A skinned 23,428-triangle human rig replaces the old segmented character.
 
 ## Play
-Open `index.html` in a hardware-accelerated browser. For GitHub Pages, set the source to the main branch and root folder.
+
+Open `index.html` directly in Chrome or another WebGL 2 browser. The sky panoramas, foam material and compressed surfer mesh are embedded in the HTML; no CDN, installation or external asset requests are needed. For GitHub Pages, set the publishing source to the main branch, root folder.
 
 ## Controls
 | Key | Action |
 |---|---|
-| W / S | Climb / drop; ride through successive swells |
+| W / S | Climb / drop; cross successive swells |
 | A / D | Brake / accelerate |
 | Shift | Pump for speed |
-| Space | Ollie / aerial launch (automatic boost near crest at speed) |
+| Space | Ollie / aerial launch |
 | Q / E | Spin or ground snap / carve |
 | Z / X | Frontflip / backflip |
 | 1 / 2 / 3 / 4 | Indy / Melon / Tail / Nose grabs |
@@ -19,10 +21,21 @@ Open `index.html` in a hardware-accelerated browser. For GitHub Pages, set the s
 | R | Recover / reset your riding line |
 | P / Escape | Pause |
 
-Build speed with D + Shift, climb the face with W and continue across the crest for a big launch. Release spins near multiples of 180 degrees and flips near multiples of 360 degrees. Hold a grab during the aerial; successfully land for its bonus. Odd half turns change the riding stance. Keep climbing across the trough for another swell.
+Build speed with D + Shift and climb using W. Automatic crest launches preserve airborne rotation, grabs and wave transfers. Release spins near 180-degree increments and flips near 360-degree increments. For a barrel, hold B on the front face. Choose High for the highest geometry quality; Auto adapts to slower devices, and Performance retains photographic skies with reduced geometry and shader detail.
 
-## Graphics
-Procedural sculpted surfer and board, continuous swell field, smooth water normals, specular reflections, sea foam, crest spray, cloud lighting and distant ocean. Daylight, golden hour, storm and moonrise conditions; relaxed, big and monster waves. Choose Performance graphics on lower-power devices.
+## Embedded art credits
+
+All of the following source assets have been adapted and encoded into the standalone HTML under CC0 1.0 Universal:
+
+- [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky), Greg Zaal and Jarod Guest, Poly Haven.
+- [Qwantani Sunset (Pure Sky)](https://polyhaven.com/a/qwantani_sunset_puresky), Greg Zaal and Jarod Guest, Poly Haven.
+- [Overcast Soil (Pure Sky)](https://polyhaven.com/a/overcast_soil_puresky), Sergej Majboroda and Jarod Guest, Poly Haven.
+- [Kloppenheim 07 (Pure Sky)](https://polyhaven.com/a/kloppenheim_07_puresky), Poly Haven.
+- [Foam 001](https://ambientcg.com/view?id=Foam001), ambientCG.
+- [MakeHuman anatomical base mesh and default skin weights](https://github.com/makehumancommunity/makehuman) (base.obj and default_weights.mhw). Copyright (C) 2020 Data Collection AB, Joel Palmius and Jonas Hauquier. The model was cropped into a wetsuit-clad surfer and the original weights consolidated into a 14-bone surf rig. [Asset license](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md).
+
+Water geometry, continuous swell motion, lighting, particle systems, surfboard, rig animation and gameplay are implemented in the game itself. The ocean is a real-time approximation, not a full computational fluid simulation.
 
 ## Validation
-JavaScript syntax checked; physics simulated across continuous waves, aerial landing, grab and barrel assist; all GLSL programs compiled and linked with OpenGL ES 3; test scenes rendered successfully through Mesa software GL. Live browser performance on individual Chromebooks has not been benchmarked.
+
+JavaScript logic and assets validated, all six GLSL programs compiled and linked in OpenGL ES 3, and multiple scenes rendered with Mesa software GL. Successful barrel, grab, aerial landing and continuous transfer simulations were checked. Actual browser FPS on individual Chromebooks is not yet benchmarked.
